@@ -1,0 +1,4 @@
+python3 gebetu.py tests/book.vcf
+d=$(mktemp -d); python3 gebetu.py tests/book.vcf -o $d/out; cat $d/out; python3 gebetu.py tests/book.vcf -o $d/out 2>/dev/null || echo refused to overwrite; rm -r $d
+python3 gebetu.py tests/open.vcf
+d=$(mktemp -d); python3 gebetu.py tests/odd.vcf -o $d/o.vcf; grep -c 'one.*two' $d/o.vcf; rm -r $d
